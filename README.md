@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/miuoas47-gif/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/rank.svg)](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c)
 [![reward](https://make.fun/badge/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/miuoas47-gif/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/reward.svg)](https://make.fun/bounty/u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c?utm_source=github&utm_medium=readme&utm_campaign=u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c)
 
-One sentence, the funniest excuse for arriving late to a meeting: a time-traveller who overshot and had to walk back from Tuesday.
+A fresh one-sentence excuse for arriving late to a meeting, submitted as a replacement for an earlier entry that ranked outside the prize buffer: "Sorry I'm late — my smart fridge refused to open until I admitted my diet starts Monday, and it had the receipts." One sentence, 114 characters, inside the 199-character cap.
 
 ## Run it
 
