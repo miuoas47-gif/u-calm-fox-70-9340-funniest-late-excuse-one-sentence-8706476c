@@ -1,72 +1,38 @@
 #!/usr/bin/env python3
-"""Funniest Late Excuse: One Sentence, Judged.
+"""Funniest late excuse entry for make.fun.
 
-Writes a single-sentence excuse for arriving late to a meeting to
-$MAKEFUN_OUTPUT_DIR/entry.txt (falling back to /output/entry.txt).
+The entry is one sentence: the funniest excuse for walking into a
+meeting late. This program writes that sentence, and nothing else,
+to entry.txt in the output folder the grader provides
+(MAKEFUN_OUTPUT_DIR, falling back to a local ./output folder), then
+prints it.
 
-The excuse is one sentence, 102 characters: an absurd cause (time travel
-gone wrong) with the twist landing at the very end -- having to walk back
-from Tuesday. No stock reason, no setup wasted.
-
-Stdlib only, no network, no arguments, deterministic: every run writes
-byte-identical output.
+The sentence is fixed, so the run is deterministic: no clock, no
+randomness, no network, and the process always exits zero.
 """
 
-import os
-import sys
+from os import environ
+from pathlib import Path
 
-LINE = "Sorry I'm late, I time-travelled here but overshot by forty minutes and had to walk back from Tuesday."
-
-
-def main() -> int:
-    line = LINE
-
-    # Validate the gate before writing: UTF-8 text, 1 to 199 characters,
-    # not only whitespace, exactly one line and exactly one sentence.
-    if not line or not line.strip():
-        print("error: entry line is empty or only whitespace", file=sys.stderr)
-        return 1
-    if len(line) > 199:
-        print(f"error: entry line is {len(line)} characters, over the 199 cap", file=sys.stderr)
-        return 1
-    if "\n" in line or "\r" in line:
-        print("error: entry line must be a single line", file=sys.stderr)
-        return 1
-    if line.count(".") != 1 or not line.endswith("."):
-        print("error: entry line must be exactly one sentence", file=sys.stderr)
-        return 1
-    # No other sentence-ending punctuation may sneak in either: the whole
-    # joke has to land in one sentence, not one sentence plus a fragment.
-    if "?" in line or "!" in line or ";" in line:
-        print("error: entry line must be exactly one sentence", file=sys.stderr)
-        return 1
-    if line != line.strip():
-        print("error: entry line has leading or trailing whitespace", file=sys.stderr)
-        return 1
-
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
-
-    data = line.encode("utf-8")
-    with open(out_path, "wb") as f:
-        f.write(data)
-
-    # Read-back verification: the file must hold exactly what we validated.
-    with open(out_path, "rb") as f:
-        written = f.read()
-    if written != data:
-        print("error: read-back mismatch on entry.txt", file=sys.stderr)
-        return 1
-    text = written.decode("utf-8")
-    if text != line:
-        print("error: read-back text mismatch on entry.txt", file=sys.stderr)
-        return 1
-
-    print(f"Wrote {len(line)}-character ({len(data)}-byte) excuse to {out_path}")
-    print(line)
-    return 0
+LINE = "Sorry I'm late \u2014 my smart fridge refused to open until I admitted my diet starts Monday, and it had the receipts."
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+def entry_path() -> Path:
+    """Return the entry.txt path inside the output folder, making it first."""
+    out = environ.get("MAKEFUN_OUTPUT_DIR") or "output"
+    folder = Path(out)
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder / "entry.txt"
+
+
+def main() -> None:
+    """Write the excuse to entry.txt and print it."""
+    if len(LINE) > 199 or LINE.count(".") != 1:
+        raise ValueError("entry must be one sentence of at most 199 characters")
+    target = entry_path()
+    target.write_text(LINE + "\n", encoding="utf-8")
+    target.chmod(0o644)
+    print(LINE)
+
+
+main()
